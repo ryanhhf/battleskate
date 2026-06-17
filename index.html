@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BATTLESKATE &mdash; Elite Racing Equipment</title>
+  <meta name="description" content="BATTLESKATE &mdash; The world's most advanced battle racing skating equipment. Carbon fiber skates, pro helmets, racing suits and gear for elite competitors." />
+  <meta name="keywords" content="battle racing skates, aggressive inline skates, racing skating equipment, pro skate gear" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- Particle Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo" id="navLogo">
+        <span class="logo-icon">&#9889;</span>
+        <span class="logo-text">BATTLE<span class="logo-accent">SKATE</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#products" class="nav-link">Products</a></li>
+        <li><a href="#features" class="nav-link">Tech</a></li>
+        <li><a href="#team" class="nav-link">Pros</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartBtn" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2 class="cart-title">YOUR GEAR</h2>
+      <button class="cart-close" id="cartClose">&#10005;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="cart-empty-icon">&#128722;</div>
+        <p>Your cart is empty.<br>Add some elite gear!</p>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total-row">
+        <span>SUBTOTAL</span>
+        <span id="cartTotal">&#8377;0</span>
+      </div>
+      <button class="btn-checkout" id="checkoutBtn">
+        <span>CHECKOUT NOW</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="scanline"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>Season 2026 Collection Launched</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-title-line">DOMINATE</span>
+        <span class="hero-title-line accent">THE TRACK</span>
+      </h1>
+      <p class="hero-subtitle">
+        Military-grade carbon fiber. Championship-winning technology.<br>
+        Battle-tested by the world's fastest skaters.
+      </p>
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary" id="heroShopBtn">
+          <span>SHOP NOW</span>
+          <div class="btn-glow"></div>
+        </a>
+        <a href="#features" class="btn-secondary" id="heroLearnBtn">EXPLORE TECH</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" data-target="247">0</span>
+          <span class="stat-label">Pro Athletes</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="38">0</span>
+          <span class="stat-label">World Records</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="12">0</span>
+          <span class="stat-label">Yrs Experience</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-image-wrapper">
+        <div class="hero-rings">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+        </div>
+        <img src="hero_skates_1781675613749.png" alt="Elite Battle Racing Skates" class="hero-img" id="heroImg" />
+        <div class="hero-glow"></div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>SCROLL</span>
+    </div>
+  </section>
+
+  <!-- Marquee Banner -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-content">
+        <span>FREE SHIPPING OVER &#8377;12,499</span>
+        <span>OFFICIAL PRO CIRCUIT SPONSOR</span>
+        <span>NEW S26 CARBON FRAME</span>
+        <span>30-DAY BATTLE GUARANTEE</span>
+        <span>FASTEST DELIVERY IN INDIA</span>
+        <span>BATTLE TESTED GEAR</span>
+        <span>FREE SHIPPING OVER &#8377;12,499</span>
+        <span>OFFICIAL PRO CIRCUIT SPONSOR</span>
+        <span>NEW S26 CARBON FRAME</span>
+        <span>30-DAY BATTLE GUARANTEE</span>
+        <span>FASTEST DELIVERY IN INDIA</span>
+        <span>BATTLE TESTED GEAR</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Section -->
+  <section class="products-section" id="products">
+    <div class="section-header">
+      <div class="section-label">ARSENAL</div>
+      <h2 class="section-title">ELITE EQUIPMENT</h2>
+      <p class="section-desc">Every piece engineered for one purpose: victory.</p>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-tab active" data-filter="all" id="filterAll">ALL GEAR</button>
+      <button class="filter-tab" data-filter="skates" id="filterSkates">SKATES</button>
+      <button class="filter-tab" data-filter="protection" id="filterProtection">PROTECTION</button>
+      <button class="filter-tab" data-filter="apparel" id="filterApparel">APPAREL</button>
+      <button class="filter-tab" data-filter="accessories" id="filterAccessories">ACCESSORIES</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="products-grid" id="productsGrid">
+
+      <!-- Product 1 -->
+      <div class="product-card" data-category="skates" data-id="1">
+        <div class="product-badge hot">HOT</div>
+        <div class="product-image-wrap">
+          <img src="hero_skates_1781675613749.png" alt="APEX X1 Carbon Battle Skates" class="product-img" loading="lazy" />
+          <div class="product-overlay">
+            <button class="btn-quick-view" data-id="1">QUICK VIEW</button>
+          </div>
+          <div class="product-fav" data-id="1">&#9825;</div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Carbon Series</div>
+          <h3 class="product-name">APEX X1 Carbon Battle Skates</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="rating-count">(312)</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">
+              <span class="price-old">&#8377;45,999</span>
+              <span class="price-now">&#8377;32,499</span>
+            </div>
+            <button class="btn-add-cart" data-id="1" data-name="APEX X1 Carbon Battle Skates" data-price="32499" data-img="hero_skates_1781675613749.png">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card" data-category="protection" data-id="2">
+        <div class="product-badge new">NEW</div>
+        <div class="product-image-wrap">
+          <img src="product_helmet_1781675627026.png" alt="STORM Pro Racing Helmet" class="product-img" loading="lazy" />
+          <div class="product-overlay">
+            <button class="btn-quick-view" data-id="2">QUICK VIEW</button>
+          </div>
+          <div class="product-fav" data-id="2">&#9825;</div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Pro Protection</div>
+          <h3 class="product-name">STORM Pro Racing Helmet</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="rating-count">(189)</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">
+              <span class="price-now">&#8377;18,999</span>
+            </div>
+            <button class="btn-add-cart" data-id="2" data-name="STORM Pro Racing Helmet" data-price="18999" data-img="product_helmet_1781675627026.png">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card" data-category="accessories" data-id="3">
+        <div class="product-image-wrap">
+          <img src="product_wheels_1781675640702.png" alt="BLAZE Racing Wheel Set" class="product-img" loading="lazy" />
+          <div class="product-overlay">
+            <button class="btn-quick-view" data-id="3">QUICK VIEW</button>
+          </div>
+          <div class="product-fav" data-id="3">&#9825;</div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Accessories</div>
+          <h3 class="product-name">BLAZE Racing Wheel Set</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+            <span class="rating-count">(94)</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">
+              <span class="price-old">&#8377;10,799</span>
+              <span class="price-now">&#8377;7,499</span>
+            </div>
+            <button class="btn-add-cart" data-id="3" data-name="BLAZE Racing Wheel Set" data-price="7499" data-img="product_wheels_1781675640702.png">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card" data-category="protection" data-id="4">
+        <div class="product-badge sale">SALE</div>
+        <div class="product-image-wrap">
+          <img src="product_pads_1781675652743.png" alt="TITAN Impact Shield Set" class="product-img" loading="lazy" />
+          <div class="product-overlay">
+            <button class="btn-quick-view" data-id="4">QUICK VIEW</button>
+          </div>
+          <div class="product-fav" data-id="4">&#9825;</div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Pro Protection</div>
+          <h3 class="product-name">TITAN Impact Shield Set</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="rating-count">(267)</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">
+              <span class="price-old">&#8377;16,599</span>
+              <span class="price-now">&#8377;12,499</span>
+            </div>
+            <button class="btn-add-cart" data-id="4" data-name="TITAN Impact Shield Set" data-price="12499" data-img="product_pads_1781675652743.png">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card" data-category="apparel" data-id="5">
+        <div class="product-badge new">NEW</div>
+        <div class="product-image-wrap">
+          <img src="product_suit_1781675674317.png" alt="VORTEX Aero Racing Suit" class="product-img" loading="lazy" />
+          <div class="product-overlay">
+            <button class="btn-quick-view" data-id="5">QUICK VIEW</button>
+          </div>
+          <div class="product-fav" data-id="5">&#9825;</div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Apparel</div>
+          <h3 class="product-name">VORTEX Aero Racing Suit</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="rating-count">(143)</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">
+              <span class="price-now">&#8377;29,199</span>
+            </div>
+            <button class="btn-add-cart" data-id="5" data-name="VORTEX Aero Racing Suit" data-price="29199" data-img="product_suit_1781675674317.png">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card" data-category="accessories" data-id="6">
+        <div class="product-image-wrap">
+          <img src="product_gloves_1781675688622.png" alt="CLAW Battle Racing Gloves" class="product-img" loading="lazy" />
+          <div class="product-overlay">
+            <button class="btn-quick-view" data-id="6">QUICK VIEW</button>
+          </div>
+          <div class="product-fav" data-id="6">&#9825;</div>
+        </div>
+        <div class="product-info">
+          <div class="product-tag">Accessories</div>
+          <h3 class="product-name">CLAW Battle Racing Gloves</h3>
+          <div class="product-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+            <span class="rating-count">(78)</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">
+              <span class="price-old">&#8377;9,999</span>
+              <span class="price-now">&#8377;6,599</span>
+            </div>
+            <button class="btn-add-cart" data-id="6" data-name="CLAW Battle Racing Gloves" data-price="6599" data-img="product_gloves_1781675688622.png">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Features / Tech Section -->
+  <section class="features-section" id="features">
+    <div class="features-bg"></div>
+    <div class="section-header">
+      <div class="section-label">TECHNOLOGY</div>
+      <h2 class="section-title">BUILT DIFFERENT</h2>
+      <p class="section-desc">Engineering secrets that give our athletes the edge.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" id="feat1">
+        <div class="feature-icon">&#128300;</div>
+        <h3 class="feature-name">NanoCarbon Frame</h3>
+        <p class="feature-desc">Aerospace-grade carbon fiber frame &mdash; 40% lighter than titanium with 3x the impact resistance. Built for champions.</p>
+        <div class="feature-stat">
+          <span class="f-stat-num">40%</span>
+          <span class="f-stat-label">Lighter</span>
+        </div>
+      </div>
+      <div class="feature-card featured" id="feat2">
+        <div class="feature-icon">&#9889;</div>
+        <h3 class="feature-name">MagDrive Bearings</h3>
+        <p class="feature-desc">Magnetic-assisted ceramic bearings reduce friction by 62%. Feel the difference from the very first push on the track.</p>
+        <div class="feature-stat">
+          <span class="f-stat-num">62%</span>
+          <span class="f-stat-label">Less Friction</span>
+        </div>
+      </div>
+      <div class="feature-card" id="feat3">
+        <div class="feature-icon">&#128737;</div>
+        <h3 class="feature-name">D3O Impact Gel</h3>
+        <p class="feature-desc">Military-spec D3O smart material instantly hardens on impact &mdash; absorbs 85% of crash force so you race again tomorrow.</p>
+        <div class="feature-stat">
+          <span class="f-stat-num">85%</span>
+          <span class="f-stat-label">Impact Absorbed</span>
+        </div>
+      </div>
+      <div class="feature-card" id="feat4">
+        <div class="feature-icon">&#127744;</div>
+        <h3 class="feature-name">AeroBlade Chassis</h3>
+        <p class="feature-desc">Wind-tunnel tested chassis geometry maximizes forward thrust. Reduces aerodynamic drag by 28% at top race speeds.</p>
+        <div class="feature-stat">
+          <span class="f-stat-num">28%</span>
+          <span class="f-stat-label">Less Drag</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Speed Counter Bar -->
+    <div class="speed-section">
+      <div class="speed-label">TOP BATTLE SPEED RECORDED</div>
+      <div class="speed-counter">
+        <span class="speed-num" id="speedNum">0</span>
+        <span class="speed-unit">km/h</span>
+      </div>
+      <div class="speed-bar-wrap">
+        <div class="speed-bar" id="speedBar"></div>
+      </div>
+      <div class="speed-note">APEX X1 &middot; World Record &middot; 2025 Battle Racing Championship</div>
+    </div>
+  </section>
+
+  <!-- Pro Team Section -->
+  <section class="team-section" id="team">
+    <div class="section-header">
+      <div class="section-label">PROS</div>
+      <h2 class="section-title">THE CREW</h2>
+      <p class="section-desc">World-class athletes who trust BATTLESKATE on the circuit.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card" id="pro1">
+        <div class="team-avatar">
+          <div class="avatar-placeholder" style="background: linear-gradient(135deg, #ff6b00, #ff0080)">
+            <span>RK</span>
+          </div>
+          <div class="team-rank">#1</div>
+        </div>
+        <h3 class="team-name">RYAN "KING" KALEB</h3>
+        <div class="team-title">World Champion &middot; 2024 / 2025</div>
+        <div class="team-stats">
+          <div class="t-stat"><span>47</span><small>Wins</small></div>
+          <div class="t-stat"><span>312</span><small>km/h Top</small></div>
+          <div class="t-stat"><span>8yr</span><small>Pro</small></div>
+        </div>
+        <div class="team-gear">Uses: APEX X1 &middot; STORM Helmet</div>
+      </div>
+      <div class="team-card" id="pro2">
+        <div class="team-avatar">
+          <div class="avatar-placeholder" style="background: linear-gradient(135deg, #00d4ff, #7b00ff)">
+            <span>ZV</span>
+          </div>
+          <div class="team-rank">#2</div>
+        </div>
+        <h3 class="team-name">ZARA "VOLT" VANCE</h3>
+        <div class="team-title">Pro Circuit &middot; 2x Silver</div>
+        <div class="team-stats">
+          <div class="t-stat"><span>31</span><small>Wins</small></div>
+          <div class="t-stat"><span>298</span><small>km/h Top</small></div>
+          <div class="t-stat"><span>5yr</span><small>Pro</small></div>
+        </div>
+        <div class="team-gear">Uses: APEX X1 &middot; TITAN Pads</div>
+      </div>
+      <div class="team-card" id="pro3">
+        <div class="team-avatar">
+          <div class="avatar-placeholder" style="background: linear-gradient(135deg, #00ff9d, #00d4ff)">
+            <span>MX</span>
+          </div>
+          <div class="team-rank">#3</div>
+        </div>
+        <h3 class="team-name">MARCO "X" DELEON</h3>
+        <div class="team-title">Rising Star &middot; 3x Circuit Gold</div>
+        <div class="team-stats">
+          <div class="t-stat"><span>22</span><small>Wins</small></div>
+          <div class="t-stat"><span>285</span><small>km/h Top</small></div>
+          <div class="t-stat"><span>3yr</span><small>Pro</small></div>
+        </div>
+        <div class="team-gear">Uses: APEX X1 &middot; VORTEX Suit</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="section-header">
+      <div class="section-label">REVIEWS</div>
+      <h2 class="section-title">THE VERDICT</h2>
+    </div>
+    <div class="testimonial-slider" id="testimonialSlider">
+      <div class="testimonial-track" id="testimonialTrack">
+        <div class="testimonial-card">
+          <div class="quote-mark">&ldquo;</div>
+          <p class="testimonial-text">The APEX X1 changed everything for me. First race after switching I shaved 3 full seconds off my personal best. The carbon frame is an absolute game changer.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #ff6b00, #ff0080)">AK</div>
+            <div><strong>Alex K.</strong><br><small>Circuit Pro, Berlin</small></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-mark">&ldquo;</div>
+          <p class="testimonial-text">I crashed at 60mph and the TITAN pads saved me from serious injury. Barely a bruise. I was back racing the next day. Worth every penny.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #00d4ff, #7b00ff)">SL</div>
+            <div><strong>Sam L.</strong><br><small>Amateur Racer, Toronto</small></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-mark">&ldquo;</div>
+          <p class="testimonial-text">The VORTEX suit fits like a second skin. Zero drag, incredible comfort, and it looks absolutely insane on the track. I get compliments every race.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #00ff9d, #00d4ff)">JM</div>
+            <div><strong>Jin M.</strong><br><small>Pro Racer, Seoul</small></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-mark">&ldquo;</div>
+          <p class="testimonial-text">BLAZE wheels roll smoother than anything I've tried. The MagDrive bearings are pure science fiction &mdash; they feel like they never stop spinning.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background: linear-gradient(135deg, #ff0080, #7b00ff)">ER</div>
+            <div><strong>Eva R.</strong><br><small>Speed Skater, Amsterdam</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-controls">
+        <button class="slider-btn" id="sliderPrev">&#8592;</button>
+        <div class="slider-dots" id="sliderDots"></div>
+        <button class="slider-btn" id="sliderNext">&#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter / CTA -->
+  <section class="cta-section" id="contact">
+    <div class="cta-bg">
+      <div class="cta-rings">
+        <div class="cta-ring"></div>
+        <div class="cta-ring"></div>
+      </div>
+    </div>
+    <div class="cta-content">
+      <div class="section-label">JOIN THE ELITE</div>
+      <h2 class="cta-title">GET <span class="accent">10% OFF</span> YOUR FIRST ORDER</h2>
+      <p class="cta-desc">Subscribe for early access to new drops, race day tips, and exclusive member deals.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" class="newsletter-input" id="newsletterEmail" placeholder="Enter your email address" required />
+        <button type="submit" class="btn-newsletter" id="newsletterBtn">
+          <span>SUBSCRIBE</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+      <p class="cta-fine">No spam. Unsubscribe anytime. By subscribing you agree to our Privacy Policy.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">&#9889; BATTLE<span class="accent">SKATE</span></div>
+        <p class="footer-tagline">Built for those who race at the edge of possible.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="Instagram" id="socialInsta">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="TikTok" id="socialTikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.78a8.18 8.18 0 004.78 1.52V6.85a4.85 4.85 0 01-1.01-.16z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="YouTube" id="socialYT">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>SHOP</h4>
+          <a href="#products">All Equipment</a>
+          <a href="#products">Skates</a>
+          <a href="#products">Protection</a>
+          <a href="#products">Apparel</a>
+          <a href="#products">Accessories</a>
+        </div>
+        <div class="footer-col">
+          <h4>SUPPORT</h4>
+          <a href="#">Size Guide</a>
+          <a href="#">Shipping Info</a>
+          <a href="#">Returns</a>
+          <a href="#">Track Order</a>
+          <a href="#">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>COMPANY</h4>
+          <a href="#">About Us</a>
+          <a href="#team">Pro Team</a>
+          <a href="#">Sponsorships</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BATTLESKATE&trade;. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">&#10005;</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
